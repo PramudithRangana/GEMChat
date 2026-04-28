@@ -1,0 +1,63 @@
+```text
+GEMChat/
+├── checkpoints/
+├── config/
+│   └── config.json
+├── DATA/
+│   ├── intent/
+│   │   └── intents.json
+│   ├── processed/
+│   │   ├── sample_text.txt (processed)
+│   │   └──
+│   ├── raw/
+│   │   ├── sample_text.txt (unprocessed)
+│   │   ├── squad_train.json
+│   │
+│   └── tokenized/
+│       ├── token_ids.npy
+│       └── tokenizer.json
+├── logger/
+│   ├── __init__.py
+│   └── logger.py
+│
+├── src/
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   └── STOP_WORDS.py
+│   ├── __init__.py
+│   ├── dataset.py
+│   ├── model.py
+│   ├── processor.py
+│   ├── tokenizer.py
+│   └── utils.py
+│
+├── Text_Generator/
+│   ├── __init__.py
+│   ├── MiniGEMAssistant.py
+│   └── TxtGenerate.py
+│
+├── Train_to_model/
+│   ├── __init__.py
+│   └── model_Trainer.py
+│
+├── txt_Cleaning/
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── arg_parser.py
+│   │   ├── numXtractor.py
+│   │   └── txtCleaner.py
+│   │
+│   └── txt_processor.py
+│
+├── Txt_Tokenizer/
+│   ├── __init__.py
+│   └── prepare_data.py
+├── venv/
+│
+└── Web_Scraping_for_TXT/
+│   ├── __init__.py
+    ├── current_url.txt
+    ├── ModelTrainer_Downloader.py
+    ├── QA_DatasetDownloader.py
+    └── WebToTXT.py
+```

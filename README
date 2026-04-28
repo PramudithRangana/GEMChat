@@ -1,0 +1,135 @@
+#### Project Structure as follows :
+
+```text
+GEMChat/
+├── checkpoints/
+├── config/
+│   └── config.json
+├── DATA/
+│   ├── intent/
+│   │   └── intents.json
+│   ├── processed/
+│   │   ├── sample_text.txt (processed)
+│   │   └──
+│   ├── raw/
+│   │   ├── sample_text.txt (unprocessed)
+│   │   ├── squad_train.json
+│   │
+│   └── tokenized/
+│       ├── token_ids.npy
+│       └── tokenizer.json
+├── logger/
+│   ├── __init__.py
+│   └── logger.py
+│
+├── logs/
+│   ├── txt_processor.txt
+│   ├── WebToTXT.txt
+│
+├── src/
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   └── STOP_WORDS.py
+│   ├── __init__.py
+│   ├── dataset.py
+│   ├── model.py
+│   ├── processor.py
+│   ├── tokenizer.py
+│   └── utils.py
+│
+├── Text_Generator/
+│   ├── __init__.py
+│   ├── MiniGEMAssistant.py
+│   └── TxtGenerate.py
+│
+├── Train_to_model/
+│   ├── __init__.py
+│   └── model_Trainer.py
+│
+├── txt_Cleaning/
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── arg_parser.py
+│   │   ├── numXtractor.py
+│   │   └── txtCleaner.py
+│   │
+│   └── txt_processor.py
+│
+├── Txt_Tokenizer/
+│   ├── __init__.py
+│   └── prepare_data.py
+├── venv/
+│
+├── Web_Scraping_for_TXT/
+│   ├── __init__.py
+│   ├── current_url.txt
+│   ├── ModelTrainer_Downloader.py
+│   ├── QA_DatasetDownloader.py
+│   └── WebToTXT.py
+│
+├── web_scraper.bat
+├── Txt_cleaner.bat
+├── tokenizer.bat
+├── modek_trainer.bat
+├── gem_Chat.bat
+└── run_proj.bat
+```
+
+- Activate venv
+
+```bash
+venv\scripts\activate
+```
+
+- Batch files treat the project as aproper Python package.
+- So, then Every batch file should run from "GEMChat/" (Root Dir).
+
+
+### Web_Scraping_for_TXT/
+
+- Download text from provided link to "output_directory" (hard-coded in program).
+- Depend on the provider ("selected_provider") of program, it will get the download link.
+- According to the topics inside "topics_to_download" list, it will download articles to DATA/raw/.
+
+- To download "Question & Answer" Text file, need to run "q_a_downloader()" function.
+
+```py
+    # Download Question & Answer Data to train the model
+    q_a_downloader()
+
+    # Wikipedia or preferred something scraping...
+    start_collection()
+```
+
+- Downloaded urls save in "./current_url.txt" file.
+
+
+### txt_Cleaning/
+
+- This can clean text files which have downloaded from "Web_Scraping_for_TXT" as usable text files for Train the model.
+
+- Save them inside "DATA/processed/"
+
+
+### Txt_Tokenizer/
+
+- Prepare all Cleaned data which have inside "DATA/processed/" and Tokenize Them.
+
+- Save them inside "DATA/tokenized/"
+
+
+### Train_to_model/
+
+- Train the text data to model by using Tokenized data from "DATA/tokenized/".
+- Create 'EPOCH' files depend on App Configuration and save them @ "checkpoints/".
+- The final model save @ "checkpoints/model/"
+
+
+### Text_Generator/
+
+- Chat with us by using training knowledge of the model inside "checkpoints/model/".
+
+
+### logs/
+
+- Every Task according to the every process of the above, save inside log files for each files

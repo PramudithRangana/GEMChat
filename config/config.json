@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "data_glob": "DATA/processed/*.txt",
+  "tokenizer_path": "data/tokenizer.json",
+
+  "RAW_GLOB": "DATA/processed/**/*.txt",
+  "TOKENIZER_PATH": "DATA/tokenized/tokenizer.json",
+  "TOKEN_IDS_PATH": "DATA/tokenized/token_ids.npy",
+  "lowercase": true,
+  "remove_roman": true,
+  "separate_punct": true,
+  "min_freq": 1,
+
+  "min_count": 1,
+  "vocab_size": null,
+
+  "block_size": 128,
+  "batch_size": 16,
+
+  "n_embd": 124,
+  "n_head": 4,
+  "n_layer": 2,
+  "dropout": 0.1,
+
+  "learning_rate": 0.0005,
+  "epochs": 5,
+  "save_every": 1,
+  "checkpoint_dir": "checkpoints/",
+  "model_dir": "checkpoints/models/",
+  "model_name": "miniGEM.model"
+}

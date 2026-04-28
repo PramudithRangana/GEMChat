@@ -1,0 +1,18 @@
+### For Now
+
+- Text Downloading ✔
+- Text Cleaning ✔
+- Text Tokenising ✔
+- Text (Data) Training ...
+- Test Text Generating ...
+
+logs/prepare_data.log :
+    2026-04-23 10:51:54,651 [INFO] 📝 Data Preparing..
+    2026-04-23 10:51:54,682 [INFO] 📂 Phase 1: Building vocabulary from DATA/processed/*.txt
+    2026-04-23 10:51:59,247 [INFO] ✅ Vocab Size: 51101 (Special tokens included)
+    2026-04-23 10:51:59,247 [INFO] 🔢 Phase 2: Encoding text to IDs...
+    2026-04-23 10:52:03,740 [INFO] 🚀 Success ! Total Tokens: 2768856
+    2026-04-23 10:52:03,740 [INFO] 💾 Saved to: DATA/tokenized/token_ids and DATA/tokenized/tokenizer.json
+
+It will get 5 hours for training data (One Progress bar) by using "Model Trainer"
+

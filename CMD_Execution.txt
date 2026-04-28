@@ -1,0 +1,23 @@
+python -m txt_Cleaning.txt_processor
+
+.\cleaner.bat
+
+
+Raw Data Prepare:
+	python prepare_data.py --raw_glob "../DATA/processed/*.txt" --out_tokenizer "../DATA/tokenized/tokenizer.json" --out_ids "../DATA/tokenized/token_ids.npy"
+
+Model Trainer:
+	python Train_to_model/model_Trainer.py
+
+    If Stop the training process (e.g: after 'miniGEM_epoch_1.pt')
+    Then, need to resume from the file again:
+
+	python Train_to_model/model_Trainer.py --resume checkpoints\miniGEM_epoch_1.pt
+
+Always run your scripts from the 'GEMChat' folder (Because whole project make as a package)
+
+	python Text_Generator/MiniGEMAssistant.py
+
+
+
+* If you change the block size of config, it's need to re-train the module.
